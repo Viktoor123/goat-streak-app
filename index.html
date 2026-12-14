@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>2027 GOAT DAILY STREAK</title>
+<meta name="claude:search" content="A dark, tech-styled personal daily tracker for a phone, titled 2027 GOAT DAILY STREAK, with a monthly progress calendar. A progress ring, seven glowing 500 ml water tubes every two hours, 50 push-ups and a morning jog, plus a weight log with a sparkline and weekly average. Similar to a habit streak app with a sci-fi dashboard look.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="GOAT Streak">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#070b14">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+:root{--bg:#070b14;--panel:rgba(16,24,40,.72);--line:#1c2b45;--ink:#e8f0ff;--mute:#7b8fb0;--a:#38bdf8;--b:#34d399;--done:#34d399;--warn:#34d399;--grid:rgba(99,140,255,.07);--glow:rgba(56,189,248,.35);--tube:#0c1426;
+--sans:"Space Grotesk","Segoe UI",system-ui,-apple-system,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#eef3fb;--panel:rgba(255,255,255,.85);--line:#d3def0;--ink:#0c1a33;--mute:#5a6b88;--a:#1d6fd1;--b:#0f9d6b;--done:#0f9d6b;--warn:#0f9d6b;--grid:rgba(30,60,140,.06);--glow:rgba(29,111,209,.25);--tube:#e3ebf8}}
+:root[data-theme="light"]{--bg:#eef3fb;--panel:rgba(255,255,255,.85);--line:#d3def0;--ink:#0c1a33;--mute:#5a6b88;--a:#1d6fd1;--b:#0f9d6b;--done:#0f9d6b;--warn:#0f9d6b;--grid:rgba(30,60,140,.06);--glow:rgba(29,111,209,.25);--tube:#e3ebf8}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.45 var(--sans);background:
+radial-gradient(600px 300px at 85% -5%,var(--glow),transparent 70%),
+linear-gradient(var(--grid) 1px,transparent 1px) 0 0/28px 28px,
+linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/28px 28px,var(--bg)}
+main{max-width:480px;margin:0 auto;padding:20px 16px 40px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+h1{font-size:20px;line-height:1.15;margin:0;letter-spacing:.08em;text-transform:uppercase;background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.date{font:500 13px var(--mono);color:var(--mute)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.hero{display:flex;align-items:center;gap:18px}
+.ring{position:relative;width:128px;height:128px;flex:none}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .trk{fill:none;stroke:var(--line);stroke-width:9}
+.ring .bar{fill:none;stroke:url(#grad);stroke-width:9;stroke-linecap:round;stroke-dasharray:326.7;stroke-dashoffset:326.7;transition:stroke-dashoffset .6s;filter:drop-shadow(0 0 6px var(--glow))}
+.ring .pct{position:absolute;inset:0;display:grid;place-items:center;font:700 28px var(--mono)}
+.stats{display:grid;gap:10px}
+.stat b{display:block;font:700 30px/1 var(--mono);color:var(--a)}
+.stat span{font-size:13px;color:var(--mute)}
+h2{font-size:16px;margin:0 0 2px}
+.sub{color:var(--mute);font-size:13px;margin:0 0 14px}
+.head{display:flex;justify-content:space-between;align-items:baseline}
+.head em{font:700 14px var(--mono);font-style:normal;color:var(--a)}
+.tubes{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}
+.tube{position:relative;height:96px;border-radius:10px;border:1px solid var(--line);background:var(--tube);overflow:hidden;padding:0;cursor:pointer;color:var(--mute);font:inherit}
+.tube .lvl{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(180deg,var(--a),var(--b));box-shadow:0 0 14px var(--glow)}
+.tube .lvl::before{content:"";position:absolute;left:0;top:-9px;width:200%;height:10px;background:var(--a);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 12' preserveAspectRatio='none'%3E%3Cpath d='M0 6Q15 0 30 6T60 6V12H0Z'/%3E%3C/svg%3E") 0 0/25% 100% repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 12' preserveAspectRatio='none'%3E%3Cpath d='M0 6Q15 0 30 6T60 6V12H0Z'/%3E%3C/svg%3E") 0 0/25% 100% repeat-x;animation:wave 2s linear infinite}
+.tube .lvl::after{content:"";position:absolute;left:30%;bottom:8px;width:5px;height:5px;border-radius:50%;background:#fff;opacity:0;animation:bubble 2.6s ease-in infinite}
+.tube.fresh .lvl{animation:fillUp 1.1s .3s cubic-bezier(.3,.7,.3,1) both}
+.pour{position:absolute;top:0;left:calc(50% - 2px);width:4px;height:0;border-radius:2px;background:linear-gradient(180deg,var(--a),var(--b));box-shadow:0 0 8px var(--glow);animation:pour 1.1s ease-in forwards;z-index:2}
+@keyframes fillUp{from{height:0}to{height:88%}}
+@keyframes pour{0%{height:0;top:0;opacity:1}35%{height:100%;top:0;opacity:1}70%{height:100%;top:0;opacity:1}100%{height:0;top:100%;opacity:0}}
+@keyframes wave{to{transform:translateX(-50%)}}
+@keyframes bubble{0%{transform:translateY(0);opacity:0}20%{opacity:.7}100%{transform:translateY(-60px);opacity:0}}
+.tube.on{border-color:var(--a)}
+.tube.on .lvl{height:88%}
+.tube span{position:absolute;left:0;right:0;bottom:6px;text-align:center;font:700 11px var(--mono)}
+.tube.on span{color:#fff}
+.tube.due{border-color:var(--warn);animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 4px rgba(52,211,153,.22)}}
+@media (prefers-reduced-motion:reduce){.tube.due{animation:none;box-shadow:0 0 0 3px rgba(52,211,153,.3)}.ring .bar{transition:none}.tube .lvl::before,.tube .lvl::after,.pour{display:none}.tube.fresh .lvl{animation:none}.tile.go *{animation:none!important}}
+.note{font:500 13px var(--mono);margin:12px 0 0;color:var(--mute)}
+.note.due{color:var(--warn)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.tile{border:1px solid var(--line);background:var(--tube);color:var(--ink);border-radius:12px;padding:14px;text-align:left;cursor:pointer;font:inherit;display:grid;gap:8px}
+.tile .big{font:700 26px/1 var(--mono)}
+.tile .lbl{font-size:14px;color:var(--mute)}
+.tile .st{font:700 12px var(--mono);color:var(--mute)}
+.tile .fig{width:56px;height:28px;stroke:var(--mute);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tile.on .fig{stroke:var(--done)}
+.fig .gnd{stroke-dasharray:3 3;opacity:.5}
+.fig .bdy{transform-origin:42px 20px}
+.fig .arm{transform-origin:10px 21px}
+.fig .lg1,.fig .lg2{transform-origin:22px 15px}
+.fig .ar1,.fig .ar2{transform-origin:23px 9px}
+.tile.go .bdy{animation:pu .7s ease-in-out 5}
+.tile.go .arm{animation:pa .7s ease-in-out 5}
+.tile.go .lg1,.tile.go .ar2{animation:sw .5s ease-in-out infinite alternate}
+.tile.go .lg2,.tile.go .ar1{animation:sw .5s ease-in-out infinite alternate-reverse}
+.tile.go .jr{animation:bob .25s ease-in-out infinite alternate}
+.tile.go .belt{animation:belt .4s linear infinite}
+.tile.go .big{text-shadow:0 0 14px var(--glow)}
+@keyframes pu{50%{transform:rotate(-6deg)}}
+@keyframes pa{50%{transform:scaleY(.62)}}
+@keyframes sw{from{transform:rotate(-35deg)}to{transform:rotate(35deg)}}
+@keyframes bob{to{transform:translateY(-1px)}}
+@keyframes belt{to{stroke-dashoffset:-6}}
+.tile.on{border-color:var(--done);box-shadow:0 0 16px rgba(52,211,153,.2) inset}
+.tile.on .big,.tile.on .st{color:var(--done)}
+.wrow{display:flex;gap:8px}
+input{flex:1;min-width:0;font:600 16px var(--mono);padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--tube);color:var(--ink)}
+.btn{font:700 15px var(--sans);padding:11px 18px;border-radius:10px;border:0;background:linear-gradient(135deg,var(--a),var(--b));color:#fff;cursor:pointer}
+#spark{width:100%;height:64px;margin-top:14px;display:block}
+.avg{font:500 13px var(--mono);margin:8px 0 0;color:var(--mute)}
+.avg b{color:var(--ink)}
+.reset{background:none;border:0;color:var(--mute);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer;padding:8px 0}
+.mnav button{width:32px;height:32px;border-radius:8px;border:1px solid var(--line);background:var(--tube);color:var(--ink);font:700 15px var(--mono);cursor:pointer;margin-left:6px}
+.mnav button:disabled{opacity:.3;cursor:default}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.cal .dh{font:500 11px var(--mono);color:var(--mute);text-align:center}
+.cal .d{aspect-ratio:1;border-radius:8px;border:1px solid var(--line);background:var(--tube);display:grid;place-items:center;font:600 12px var(--mono);color:var(--mute)}
+.cal .d.part{background:rgba(56,189,248,.2);border-color:var(--a);color:var(--ink)}
+.cal .d.full{background:var(--done);border-color:var(--done);color:#04120c;font-weight:700}
+.cal .d.today{box-shadow:0 0 0 2px var(--a)}
+.cal .d.future{opacity:.4}
+.cal .e{visibility:hidden}
+.legend{display:flex;gap:12px;align-items:center;font:500 12px var(--mono);color:var(--mute);margin-top:12px}
+.legend .lg{width:12px;height:12px;border-radius:3px;border:1px solid var(--line);background:var(--tube);display:inline-block;margin-right:-6px}
+.legend .lg.full{background:var(--done);border-color:var(--done)}
+.legend .lg.part{background:rgba(56,189,248,.35);border-color:var(--a)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+</style>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#070b14">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body>
+<main>
+<header><h1>2027 GOAT<br>DAILY STREAK</h1><div class="date" id="date"></div></header>
+
+<div class="card"><div class="head"><h2 id="mTitle">Month</h2><span class="mnav"><button id="mPrev" aria-label="Previous month">&lt;</button><button id="mNext" aria-label="Next month">&gt;</button></span></div><p class="sub" id="mSum"></p><div class="cal" id="cal"></div><div class="legend"><i class="lg full"></i>Perfect <i class="lg part"></i>Partial <i class="lg"></i>Missed</div></div>
+
+<div class="card hero">
+<div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#34d399"/></linearGradient></defs><circle class="trk" cx="60" cy="60" r="52"/><circle class="bar" id="bar" cx="60" cy="60" r="52"/></svg><div class="pct" id="pct">0%</div></div>
+<div class="stats">
+<div class="stat"><b id="streak">0</b><span id="streakLabel">day streak</span></div>
+<div class="stat"><b id="tasks">0/9</b><span>tasks done today</span></div>
+</div>
+</div>
+
+<div class="card">
+<div class="head"><h2>Water</h2><em id="waterTotal">0.0 / 3.5 L</em></div>
+<p class="sub">500 ml every 2 hours. Tap a tube when you drink.</p>
+<div class="tubes" id="tubes"></div>
+<p class="note" id="waterNote"></p>
+</div>
+
+<div class="card">
+<h2>Prayer</h2>
+<p class="sub">Every day at 6 am and 6 pm.</p>
+<div class="tiles">
+<button class="tile" id="pr1"><span class="big">6AM</span><span class="lbl">Morning prayer</span><span class="st" id="pr1St">TO DO</span></button>
+<button class="tile" id="pr2"><span class="big">6PM</span><span class="lbl">Evening prayer</span><span class="st" id="pr2St">TO DO</span></button>
+</div>
+<p class="note" id="prNote"></p>
+</div>
+<div class="card">
+<h2>Exercise</h2>
+<div class="tiles">
+<button class="tile" id="push"><svg class="fig" viewBox="0 0 48 24" aria-hidden="true"><line class="gnd" x1="2" y1="22.5" x2="46" y2="22.5"/><line class="arm" x1="10" y1="21" x2="10" y2="12"/><g class="bdy"><circle cx="6" cy="9" r="2.5"/><line x1="10" y1="12" x2="42" y2="20"/></g></svg><span class="big">50</span><span class="lbl">Push-ups</span><span class="st" id="pushSt">TO DO</span></button>
+<button class="tile" id="jog"><svg class="fig" viewBox="0 0 48 24" aria-hidden="true"><line class="belt" x1="2" y1="22.5" x2="46" y2="22.5" stroke-dasharray="3 3" opacity=".5"/><g class="jr"><circle cx="24" cy="4" r="2.5"/><line x1="24" y1="7" x2="22" y2="15"/><line class="ar1" x1="23" y1="9" x2="23" y2="15"/><line class="ar2" x1="23" y1="9" x2="23" y2="15"/><line class="lg1" x1="22" y1="15" x2="22" y2="22"/><line class="lg2" x1="22" y1="15" x2="22" y2="22"/></g></svg><span class="big">AM</span><span class="lbl">Morning jog</span><span class="st" id="jogSt">TO DO</span></button>
+</div>
+</div>
+
+<div class="card">
+<h2>Weight</h2>
+<p class="sub">Weigh in first thing in the morning. Watch the trend, not one day.</p>
+<div class="wrow"><input id="wt" type="number" inputmode="decimal" step="0.1" min="20" max="400" placeholder="Today’s weight, kg" aria-label="Weight in kg"><button class="btn" id="save">Save</button></div>
+<svg id="spark" viewBox="0 0 300 64" preserveAspectRatio="none" aria-hidden="true"></svg>
+<p class="avg" id="avg"></p>
+</div>
+
+<button class="reset" id="reset">Clear all data</button>
+</main>
+<script>
+(function(){
+var SLOTS=[6,8,10,12,14,16,18], KEY='daily-tracker-v1', C=326.7, fresh=-1;
+var data={days:{},weights:{}};
+try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);if(p&&p.days&&p.weights)data=p;}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(data));}catch(e){}}
+function ds(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function today(){return ds(new Date());}
+function day(k){if(!data.days[k])data.days[k]={w:[0,0,0,0,0,0,0],p:0,j:0,r:[0,0]};return data.days[k];}
+function full(k){var d=data.days[k];return !!d&&d.w.every(Boolean)&&d.p&&d.j;}
+function fmt(h){var s=h%12===0?12:h%12;return s+(h<12?'am':'pm');}
+function streak(){var d=new Date(),n=0;if(!full(ds(d)))d.setDate(d.getDate()-1);
+while(full(ds(d))){n++;d.setDate(d.getDate()-1);}return n;}
+function $(i){return document.getElementById(i);}
+var mOff=0;
+function dn(k){var d=data.days[k];return d?d.w.reduce(function(a,b){return a+b;},0)+d.p+d.j:0;}
+function renderMonth(){var now=new Date(),m=new Date(now.getFullYear(),now.getMonth()+mOff,1);
+$('mTitle').textContent=m.toLocaleDateString(undefined,{month:'long',year:'numeric'});
+var cal=$('cal');cal.innerHTML='';
+['S','M','T','W','T','F','S'].forEach(function(x){var e=document.createElement('div');e.className='dh';e.textContent=x;cal.appendChild(e);});
+for(var i=0;i<m.getDay();i++){var e=document.createElement('div');e.className='d e';cal.appendChild(e);}
+var n=new Date(m.getFullYear(),m.getMonth()+1,0).getDate(),tk=today(),perfect=0,sum=0,el=0;
+for(var d=1;d<=n;d++){var k=ds(new Date(m.getFullYear(),m.getMonth(),d)),c=document.createElement('div'),v=dn(k),cls='d';
+if(k>tk)cls+=' future';else{el++;sum+=v;if(full(k)){cls+=' full';perfect++;}else if(v>0)cls+=' part';}
+if(k===tk)cls+=' today';c.className=cls;c.textContent=d;cal.appendChild(c);}
+$('mSum').textContent=el?(perfect+' perfect '+(perfect===1?'day':'days')+' · '+Math.round(sum/(el*9)*100)+'% of tasks done'):'No days to show yet.';
+$('mNext').disabled=mOff>=0;}
+function pfull(k){var d=data.days[k];return !!d&&!!d.r&&!!d.r[0]&&!!d.r[1];}
+function pstreak(){var d=new Date(),n=0;if(!pfull(ds(d)))d.setDate(d.getDate()-1);while(pfull(ds(d))){n++;d.setDate(d.getDate()-1);}return n;}
+function setupNotifs(){
+var C=window.Capacitor;if(!C||!C.isNativePlatform||!C.isNativePlatform())return;
+var LN=C.Plugins&&C.Plugins.LocalNotifications;if(!LN)return;
+LN.requestPermissions().then(function(r){
+if(r.display!=='granted')return;
+var list=[];
+SLOTS.forEach(function(h){list.push({id:100+h,title:'Drink water',body:'Time for your 500 ml glass.',schedule:{on:{hour:h,minute:0},allowWhileIdle:true}});});
+[6,18].forEach(function(h){list.push({id:200+h,title:'Prayer time',body:h===6?'Morning prayer. Keep your streak going.':'Evening prayer. Keep your streak going.',schedule:{on:{hour:h,minute:0},allowWhileIdle:true}});});
+return LN.getPending().then(function(p){return p.notifications&&p.notifications.length?LN.cancel({notifications:p.notifications}):null;}).then(function(){return LN.schedule({notifications:list});});
+}).catch(function(){});
+}
+function render(){
+var now=new Date(),k=today(),t=day(k);
+$('date').textContent=now.toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'});
+var s=streak();$('streak').textContent=s;$('streakLabel').textContent=(s===1?'day':'days')+' streak';
+var c=t.w.reduce(function(a,b){return a+b;},0),done=c+t.p+t.j;
+$('tasks').textContent=done+'/9';renderMonth();
+$('pct').textContent=Math.round(done/9*100)+'%';
+$('bar').style.strokeDashoffset=C*(1-done/9);
+var g=$('tubes');g.innerHTML='';
+var h=now.getHours(),dueIdx=-1;
+for(var i=SLOTS.length-1;i>=0;i--){if(h>=SLOTS[i]){dueIdx=i;break;}}
+var firstOpen=-1;for(var j=0;j<SLOTS.length;j++){if(!t.w[j]&&j<=dueIdx){firstOpen=j;break;}}
+SLOTS.forEach(function(sl,i){
+var b=document.createElement('button');b.className='tube'+(t.w[i]?' on':'')+(i===firstOpen?' due':'')+(i===fresh?' fresh':'');
+b.setAttribute('aria-label',fmt(sl)+' glass, '+(t.w[i]?'done':'not done'));
+b.innerHTML='<div class="lvl"></div>'+(i===fresh?'<div class="pour"></div>':'')+'<span>'+fmt(sl)+'</span>';
+b.onclick=function(){t.w[i]=t.w[i]?0:1;fresh=t.w[i]?i:-1;save();render();fresh=-1;};g.appendChild(b);});
+$('waterTotal').textContent=(c*0.5).toFixed(1)+' / 3.5 L';
+var n=$('waterNote');
+if(c===7){n.textContent='Hydration complete.';n.className='note';}
+else if(firstOpen>=0){n.textContent='Drink now: '+fmt(SLOTS[firstOpen])+' glass is due.';n.className='note due';}
+else{n.textContent='Next glass at '+fmt(SLOTS[Math.min(dueIdx+1,6)])+'.';n.className='note';}
+$('push').className='tile'+(t.p?' on':'');$('pushSt').textContent=t.p?'DONE':'TO DO';
+$('jog').className='tile'+(t.j?' on':'');$('jogSt').textContent=t.j?'DONE':'TO DO';
+t.r=t.r||[0,0];
+$('pr1').className='tile'+(t.r[0]?' on':'');$('pr1St').textContent=t.r[0]?'DONE':'TO DO';
+$('pr2').className='tile'+(t.r[1]?' on':'');$('pr2St').textContent=t.r[1]?'DONE':'TO DO';
+var ps=pstreak();$('prNote').textContent='Prayer streak: '+ps+(ps===1?' day':' days');
+var ks=Object.keys(data.weights).sort();
+$('wt').value=data.weights[k]||'';
+var recent=ks.slice(-14).map(function(d){return data.weights[d];});
+var sp=$('spark');
+if(recent.length>1){var mn=Math.min.apply(null,recent),mx=Math.max.apply(null,recent),r=(mx-mn)||1;
+var pts=recent.map(function(v,i){return (i/(recent.length-1)*290+5).toFixed(1)+','+(56-((v-mn)/r)*46).toFixed(1);});
+sp.innerHTML='<polyline points="'+pts.join(' ')+'" fill="none" stroke="var(--a)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>';}
+else{sp.innerHTML='';}
+var last7=ks.slice(-7).map(function(d){return data.weights[d];});
+$('avg').innerHTML=last7.length?('7-entry average: <b>'+(last7.reduce(function(x,y){return x+y;},0)/last7.length).toFixed(1)+' kg</b>'):'No weigh-ins yet.';
+}
+function go(el){el.classList.remove('go');void el.offsetWidth;el.classList.add('go');setTimeout(function(){el.classList.remove('go');},3600);}
+function count(el,to){var t0=null;function f(ts){if(t0===null)t0=ts;var p=Math.min((ts-t0)/1400,1);el.textContent=Math.round(p*to);if(p<1)requestAnimationFrame(f);}requestAnimationFrame(f);}
+$('push').onclick=function(){var t=day(today());t.p=t.p?0:1;save();render();if(t.p){go($('push'));count($('push').querySelector('.big'),50);}};
+$('jog').onclick=function(){var t=day(today());t.j=t.j?0:1;save();render();if(t.j)go($('jog'));};
+$('pr1').onclick=function(){var t=day(today());t.r=t.r||[0,0];t.r[0]=t.r[0]?0:1;save();render();};
+$('pr2').onclick=function(){var t=day(today());t.r=t.r||[0,0];t.r[1]=t.r[1]?0:1;save();render();};
+$('save').onclick=function(){var v=parseFloat($('wt').value);
+if(!isFinite(v)||v<20||v>400)return;data.weights[today()]=Math.round(v*10)/10;save();render();};
+$('reset').onclick=function(){var b=this;
+if(b.dataset.armed){data={days:{},weights:{}};save();b.dataset.armed='';b.textContent='Clear all data';render();}
+else{b.dataset.armed='1';b.textContent='Tap again to confirm. This deletes everything.';}};
+$('mPrev').onclick=function(){mOff--;renderMonth();};
+$('mNext').onclick=function(){if(mOff<0){mOff++;renderMonth();}};
+setInterval(render,60000);
+setupNotifs();
+render();
+})();
+</script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
+</body>
+</html>
